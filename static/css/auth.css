@@ -1,0 +1,233 @@
+/* ============================================================
+   Auth screen — login / register
+   ============================================================ */
+
+#auth-screen {
+    align-items: center;
+    justify-content: center;
+    background: var(--paper);
+    position: relative;
+    overflow: auto;
+    padding: 24px;
+}
+
+/* Subtle ruled-paper texture in the background */
+#auth-screen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(var(--rule-soft) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: 0 30px;
+    opacity: 0.5;
+    pointer-events: none;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+.auth-shell {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 460px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Wordmark above the card */
+.auth-wordmark {
+    text-align: center;
+    color: var(--ink);
+}
+.auth-wordmark .mark {
+    font-family: var(--font-display);
+    font-size: 38px;
+    line-height: 1;
+    letter-spacing: -0.01em;
+}
+.auth-wordmark .mark em {
+    font-style: italic;
+    color: var(--blue);
+}
+.auth-wordmark .tag {
+    margin-top: 6px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+}
+
+/* The paper card */
+.auth-card {
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    border-radius: var(--r-lg);
+    padding: 32px 32px 28px;
+    box-shadow: var(--shadow-md);
+    position: relative;
+}
+
+/* Tabs */
+.auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin: 0 0 22px;
+    border-bottom: 1px solid var(--rule);
+    position: relative;
+}
+.auth-tab {
+    padding: 10px 0 14px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-3);
+    text-align: center;
+    background: transparent;
+    transition: color var(--t-fast) var(--ease-out);
+    position: relative;
+}
+.auth-tab[aria-selected="true"] { color: var(--ink); }
+.auth-tab-indicator {
+    position: absolute;
+    bottom: -1px;
+    height: 2px;
+    background: var(--blue);
+    transition: left var(--t-base) var(--ease-out), width var(--t-base) var(--ease-out);
+    border-radius: 2px;
+}
+
+/* Form panels (slide between login & register) */
+.auth-panels { position: relative; }
+.auth-panel {
+    display: none;
+    animation: panelIn 0.32s var(--ease-out) both;
+}
+.auth-panel.active { display: block; }
+@keyframes panelIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.auth-panel h2 {
+    font-size: 28px;
+    margin: 0 0 4px;
+}
+.auth-panel h2 em { font-style: italic; color: var(--blue); }
+.auth-panel .lede {
+    color: var(--ink-3);
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+/* Form fields */
+.field {
+    margin-bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+.field-row.three { grid-template-columns: 1.4fr 0.8fr 1fr; }
+
+.field label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--ink-3);
+}
+
+.input,
+.select {
+    width: 100%;
+    padding: 11px 13px;
+    background: var(--paper-3);
+    border: 1px solid var(--rule);
+    border-radius: var(--r-md);
+    color: var(--ink);
+    font-size: 14px;
+    font-family: var(--font-sans);
+    outline: none;
+    transition: border-color var(--t-fast) var(--ease-out),
+                box-shadow var(--t-fast) var(--ease-out),
+                background var(--t-fast) var(--ease-out);
+}
+.input::placeholder { color: var(--ink-4); }
+.input:hover, .select:hover { border-color: var(--brown-2); }
+.input:focus, .select:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px var(--blue-tint);
+    background: var(--paper-3);
+}
+
+.select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238b7660' stroke-width='1.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 34px;
+    cursor: pointer;
+}
+
+/* Form footer */
+.auth-error {
+    color: var(--red);
+    font-size: 12px;
+    min-height: 16px;
+    margin: 4px 0 10px;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 13px 16px;
+    background: var(--blue);
+    color: var(--paper-2);
+    border-radius: var(--r-md);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    font-family: var(--font-sans);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--t-fast) var(--ease-out),
+                background var(--t-fast) var(--ease-out),
+                box-shadow var(--t-fast) var(--ease-out);
+    position: relative;
+    overflow: hidden;
+}
+.btn-primary:hover { background: var(--blue-2); box-shadow: var(--shadow-md); }
+.btn-primary:active { transform: scale(0.985); }
+.btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.btn-secondary {
+    padding: 11px 16px;
+    border-radius: var(--r-md);
+    border: 1px solid var(--rule);
+    background: var(--paper-3);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 500;
+    transition: background var(--t-fast), border-color var(--t-fast);
+}
+.btn-secondary:hover { border-color: var(--brown-2); background: var(--paper-2); }
+
+/* Tiny note under the card */
+.auth-foot {
+    margin-top: 18px;
+    text-align: center;
+    color: var(--ink-3);
+    font-size: 12px;
+}
+.auth-foot .glyph {
+    font-family: var(--font-display);
+    font-style: italic;
+    margin: 0 6px;
+}

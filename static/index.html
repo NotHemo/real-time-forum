@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light" data-density="cozy" data-accent="cobalt">
+<head>
+    <meta charset="UTF-8">
+    <title>Real-Time Forum</title>
+    <link rel="stylesheet" href="/static/css/tokens.css">
+    <link rel="stylesheet" href="/static/css/base.css">
+    <link rel="stylesheet" href="/static/css/auth.css">
+    <link rel="stylesheet" href="/static/css/forum.css">
+    <link rel="stylesheet" href="/static/css/sidebar.css">
+    <link rel="stylesheet" href="/static/css/screens.css">
+</head>
+<body>
+
+    <!-- SCREEN 1: AUTH -->
+    <section id="auth-screen" class="screen active">
+        <div class="auth-shell">
+            <div class="auth-wordmark">
+                <div class="mark">Fo<em>r</em>um</div>
+                <div class="tag">— a real-time café —</div>
+            </div>
+
+            <div class="auth-card">
+                <div class="auth-tabs" role="tablist">
+                    <button class="auth-tab" data-tab="login" role="tab" aria-selected="true">Sign in</button>
+                    <button class="auth-tab" data-tab="register" role="tab" aria-selected="false">Create account</button>
+                    <span class="auth-tab-indicator" style="left: 0; width: 50%;"></span>
+                </div>
+
+                <div class="auth-panels">
+                    <!-- LOGIN -->
+                    <div class="auth-panel active" data-panel="login">
+                        <h2>Welcome <em>back</em>.</h2>
+                        <p class="lede">Sign in to our cool website :D</p>
+
+                        <div class="field">
+                            <label for="l_id">Nickname or email</label>
+                            <input class="input" type="text" id="l_id" placeholder="(≖⩊≖)" autocomplete="username">
+                        </div>
+                        <div class="field">
+                            <label for="l_pw">Password</label>
+                            <input class="input" type="password" id="l_pw" placeholder="••••••••" autocomplete="current-password">
+                        </div>
+                        <p class="auth-error" id="login-err"></p>
+                        <button class="btn-primary" id="login-btn">Sign in</button>
+                    </div>
+
+                    <!-- REGISTER -->
+                    <div class="auth-panel" data-panel="register">
+                        <h2>Pull up a <em>chair</em>.</h2>
+                        <p class="lede">Seven fields, then you're in.</p>
+
+                        <div class="field">
+                            <label for="r_nick">Nickname</label>
+                            <input class="input" type="text" id="r_nick" placeholder="Username" autocomplete="username" maxlength="20">
+                        </div>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="r_first">First name</label>
+                                <input class="input" type="text" id="r_first" placeholder="John" autocomplete="given-name" maxlength="50">
+                            </div>
+                            <div class="field">
+                                <label for="r_last">Last name</label>
+                                <input class="input" type="text" id="r_last" placeholder="Doe" autocomplete="family-name" maxlength="50">
+                            </div>
+                        </div>
+                        <div class="field-row three">
+                            <div class="field">
+                                <label for="r_email">Email</label>
+                                <input class="input" type="email" id="r_email" placeholder="test@gmail.com" autocomplete="email" maxlength="254">
+                            </div>
+                            <div class="field">
+                                <label for="r_age">Age</label>
+                                <input class="input" type="number" id="r_age" min="16" max="120" placeholder="18">
+                            </div>
+                            <div class="field">
+                                <label for="r_gender">Gender</label>
+                                <select class="select" id="r_gender">
+                                    <option value="">Select…</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="r_pw">Password</label>
+                            <input class="input" type="password" id="r_pw" placeholder="Enter at least 8 characters" autocomplete="new-password" minlength="8" maxlength="72">
+                        </div>
+                        <p class="auth-error" id="reg-err"></p>
+                        <button class="btn-primary" id="register-btn">Create account</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCREEN 2: FORUM -->
+    <div id="forum-screen" class="screen">
+
+        <header class="app-header">
+            <div class="brand">
+                <div class="mark">Fo<em>r</em>um</div>
+                <div class="sub">a real-time café</div>
+            </div>
+            <div class="header-actions">
+<div class="conn-badge" id="conn-badge">
+                    <span class="conn-dot" id="conn-dot"></span>
+                    <span id="conn-text">Live</span>
+                </div>
+                <button class="user-chip" id="user-chip" aria-haspopup="true" aria-expanded="false">
+                    <span class="avatar" id="me-avatar">?</span>
+                    <span class="name" id="me-name">User</span>
+                    <span class="caret">▾</span>
+                </button>
+                <div class="user-menu" id="user-menu" role="menu">
+                    <div class="who">Signed in as <strong id="me-handle">@user</strong></div>
+                    <div class="divider"></div>
+                    <button class="item" id="theme-toggle-btn" role="menuitem"><span class="ico">◐</span> Toggle theme</button>
+                    <div class="divider"></div>
+                    <button class="item danger" id="logout-btn" role="menuitem"><span class="ico">⏻</span> Sign out</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="forum-layout">
+
+            <!-- Left filter rail (wide viewports) -->
+            <aside class="filter-rail" id="filter-rail" aria-label="Post filters">
+                <div class="rail-section">
+                    <div class="rail-label">Categories</div>
+                    <button class="rail-item active" data-filter="all">
+                        <span>All</span><span class="num" data-count="all">—</span>
+                    </button>
+                    <button class="rail-item" data-filter="general">
+                        <span>General</span><span class="num" data-count="general">—</span>
+                    </button>
+                    <button class="rail-item" data-filter="tech">
+                        <span>Tech</span><span class="num" data-count="tech">—</span>
+                    </button>
+                    <button class="rail-item" data-filter="news">
+                        <span>News</span><span class="num" data-count="news">—</span>
+                    </button>
+                    <button class="rail-item" data-filter="gaming">
+                        <span>Gaming</span><span class="num" data-count="gaming">—</span>
+                    </button>
+                </div>
+                <div class="rail-section">
+                    <div class="rail-label">View</div>
+                    <button class="rail-item" data-filter="mine">
+                        <span>My posts</span><span class="num" data-count="mine">—</span>
+                    </button>
+                    <button class="rail-item" data-filter="liked">
+                        <span>Liked</span><span class="num" data-count="liked">—</span>
+                    </button>
+                </div>
+            </aside>
+
+            <main class="feed-pane" id="main-content">
+                <div class="feed">
+                    <div class="feed-head">
+                        <h2>Latest <em>Posts</em></h2>
+                        <div class="count" id="feed-count"></div>
+                    </div>
+                    <div class="filters feed-filters" id="filters">
+                        <span class="label">Filter</span>
+                        <button class="chip active" data-filter="all"    type="button">All</button>
+                        <button class="chip"        data-filter="general" type="button">General</button>
+                        <button class="chip"        data-filter="tech"    type="button">Tech</button>
+                        <button class="chip"        data-filter="news"    type="button">News</button>
+                        <button class="chip"        data-filter="gaming"  type="button">Gaming</button>
+                        <button class="chip special" data-filter="mine"  type="button">My posts</button>
+                        <button class="chip special" data-filter="liked" type="button">Liked</button>
+                    </div>
+                    <div id="posts-list"></div>
+                </div>
+            </main>
+
+            <div class="sidebar-wrapper">
+            <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Collapse chat sidebar">
+                <svg width="6" height="10" viewBox="0 0 6 10" fill="none">
+                    <path d="M5 1L1 5l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+            <aside class="sidebar" id="sidebar">
+                <div class="side-tabs" style="grid-template-columns: 1fr;">
+                    <button class="side-tab" data-side-tab="users" role="tab" aria-selected="true">People</button>
+                </div>
+                <div class="side-search">
+                    <input type="text" id="user-search" placeholder="Search people…">
+                </div>
+                <ul class="user-list" id="user-list"></ul>
+
+                <div class="chat-panel" id="chat-panel">
+                    <div class="chat-head" id="chat-head">
+                        <button class="chat-back" id="chat-back" aria-label="Back">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3l-5 5 5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                        <div class="avatar" id="chat-avatar">?</div>
+                        <div class="info">
+                            <div class="name" id="chat-name">User</div>
+                            <div class="status" id="chat-status">Offline</div>
+                        </div>
+                    </div>
+                    <div class="chat-body" id="chat-messages"></div>
+                    <div class="chat-composer">
+                        <div class="input-wrap">
+                            <textarea id="chat-input" rows="1" placeholder="Type a message…"></textarea>
+                        </div>
+                        <button class="chat-send" id="chat-send" aria-label="Send">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8l12-6-4 14-3-6-5-2z" fill="currentColor"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </aside>
+            </div><!-- /.sidebar-wrapper -->
+
+            <div class="mobile-veil" id="mobile-veil"></div>
+        </div>
+
+        <button class="fab" id="fab">
+            <span class="plus">+</span><span>New post</span>
+        </button>
+
+    </div>
+
+    <!-- SCREEN 3: SINGLE POST -->
+    <div id="post-screen" class="screen">
+
+        <header class="app-header">
+            <div class="brand">
+                <div class="mark">Fo<em>r</em>um</div>
+                <div class="sub">a real-time café</div>
+            </div>
+            <div class="header-actions">
+                <div class="conn-badge">
+                    <span class="conn-dot" id="ps-conn-dot"></span>
+                    <span>Live</span>
+                </div>
+                <button class="user-chip" id="ps-user-chip" aria-haspopup="true" aria-expanded="false">
+                    <span class="avatar" id="ps-me-avatar">?</span>
+                    <span class="name" id="ps-me-name">User</span>
+                    <span class="caret">▾</span>
+                </button>
+                <div class="user-menu" id="ps-user-menu" role="menu">
+                    <div class="who">Signed in as <strong id="ps-me-handle">@user</strong></div>
+                    <div class="divider"></div>
+                    <button class="item" id="ps-theme-toggle-btn" role="menuitem"><span class="ico">◐</span> Toggle theme</button>
+                    <div class="divider"></div>
+                    <button class="item danger" id="ps-logout-btn" role="menuitem"><span class="ico">⏻</span> Sign out</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="post-detail-pane">
+            <div class="post-detail" id="post-detail-content">
+                <!-- rendered by JS -->
+            </div>
+        </div>
+
+    </div>
+
+    <!-- SCREEN 4: HTTP ERROR -->
+    <section id="error-screen" class="screen">
+        <div class="error-shell">
+            <div class="error-code" id="error-code">404</div>
+            <h1 class="error-title" id="error-title">Page not found</h1>
+            <p class="error-message" id="error-message">The page you're looking for doesn't exist.</p>
+            <button class="btn-primary" id="error-home-btn" style="width:auto; padding:11px 22px;">Back to home</button>
+        </div>
+    </section>
+
+    <!-- CREATE POST MODAL -->
+    <div class="modal-veil" id="modal-veil">
+        <div class="modal" role="dialog" aria-modal="true">
+            <div class="modal-head">
+                <div>
+                    <h2>A new <em>Post</em>.</h2>
+                    <div class="sub">— Compose a post —</div>
+                </div>
+                <button class="modal-close" id="modal-close" aria-label="Close">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                </button>
+            </div>
+
+            <div class="field">
+                <input class="input title-input" id="p_title" placeholder="A title worth writing…">
+            </div>
+            <div class="field">
+                <textarea class="body-input" id="p_body" placeholder="Share your thoughts…"></textarea>
+            </div>
+
+            <div class="field">
+                <div class="tweak-label">Categories</div>
+                <div class="cat-grid" id="cat-grid">
+                    <label class="cat-checkbox"><input type="checkbox" value="general"><span class="box"></span><span class="label">General</span></label>
+                    <label class="cat-checkbox"><input type="checkbox" value="tech"><span class="box"></span><span class="label">Tech</span></label>
+                    <label class="cat-checkbox"><input type="checkbox" value="news"><span class="box"></span><span class="label">News</span></label>
+                    <label class="cat-checkbox"><input type="checkbox" value="gaming"><span class="box"></span><span class="label">Gaming</span></label>
+                </div>
+            </div>
+
+            <div class="field">
+                <div class="tweak-label">Image — optional</div>
+                <label class="image-drop">
+                    <span class="icon">⌖</span>
+                    <strong>Drop or browse</strong>
+                    <small>JPG, PNG, JPEG</small>
+                    <input type="file" id="p_image" accept=".jpg,.jpeg,.png" hidden>
+                </label>
+            </div>
+
+            <div class="modal-foot">
+                <div class="hint"><span id="post-err" class="form-error"></span><span id="post-hint">Posts appear instantly on everyone's feed!</span></div>
+                <div class="actions">
+                    <button class="btn-secondary" id="post-cancel">Cancel</button>
+                    <button class="btn-primary" id="post-submit" style="width:auto; padding:11px 18px;">Publish</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOASTS -->
+    <div class="toasts" id="toasts"></div>
+
+        <script src="/static/js/api.js"></script>
+        <script src="/static/js/chat.js"></script>
+        <script src="/static/app.js"></script>
+        <script src="/static/js/auth-animations.js"></script>
+</body>
+</html>
